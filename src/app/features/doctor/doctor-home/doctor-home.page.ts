@@ -1,4 +1,3 @@
-// src/app/features/doctor/doctor-home/doctor-home.page.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';

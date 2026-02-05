@@ -1,4 +1,3 @@
-// src/app/core/services/patient.service.ts
 import { Injectable, inject } from '@angular/core';
 import { Firestore, doc, getDoc, updateDoc, arrayUnion } from '@angular/fire/firestore';
 import { Patient } from '../../shared/models/user.model';

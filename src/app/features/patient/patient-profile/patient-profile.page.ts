@@ -1,17 +1,16 @@
-// src/app/features/patient/patient-profile/patient-profile.page.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { 
-  IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
-  IonItem, IonLabel, IonInput, IonButton, IonAvatar, 
-  LoadingController, ToastController, IonHeader, IonToolbar, 
-  IonTitle, IonButtons, IonBackButton, IonIcon
+  IonContent, IonCard, IonCardContent, 
+  IonItem, IonLabel, IonInput, IonButton, IonAvatar, IonSpinner,
+  LoadingController, ToastController
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { arrowBack } from 'ionicons/icons';
 
 import { Router } from '@angular/router';
+import { HeaderComponent } from 'src/app/shared/components/header/header/header.component';
 import { AuthService } from 'src/app/core/services/auth-service';
 import { UserService } from 'src/app/core/services/user-service';
 import { Patient } from 'src/app/shared/models/user.model';
@@ -22,96 +21,53 @@ import { Patient } from 'src/app/shared/models/user.model';
   imports: [
     CommonModule,
     FormsModule,
-    IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-    IonItem, IonLabel, IonInput, IonButton, IonAvatar,
-    IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton, IonIcon
+    HeaderComponent,
+    IonContent, IonCard, IonCardContent,
+    IonItem, IonLabel, IonInput, IonButton, IonAvatar, IonSpinner
   ],
   template: `
-    <ion-header>
-      <ion-toolbar color="primary">
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="/patient/home"></ion-back-button>
-        </ion-buttons>
-        <ion-title>Mon Profil</ion-title>
-      </ion-toolbar>
-    </ion-header>
+    <app-header title="Mon profil" [showBackButton]="true"></app-header>
 
     <ion-content class="ion-padding">
-      <div *ngIf="!loading && patient">
-        <!-- Photo de profil -->
-        <div class="profile-header ion-text-center">
-          <ion-avatar style="width: 120px; height: 120px; margin: 0 auto 20px;">
-            <img [src]="patient.photoURL || 'https://ionicframework.com/docs/img/demos/avatar.svg'" alt="Photo de profil">
-          </ion-avatar>
-          <h2>{{ patient.firstName }} {{ patient.lastName }}</h2>
-          <p>{{ patient.email }}</p>
-        </div>
-
-        <!-- Informations personnelles -->
-        <ion-card>
-          <ion-card-header>
-            <ion-card-title>Informations personnelles</ion-card-title>
-          </ion-card-header>
-
-          <ion-card-content>
-            <ion-item>
-              <ion-label position="floating">Prénom</ion-label>
-              <ion-input 
-                type="text" 
-                [(ngModel)]="patient.firstName"
-                placeholder="Votre prénom">
-              </ion-input>
-            </ion-item>
-
-            <ion-item>
-              <ion-label position="floating">Nom</ion-label>
-              <ion-input 
-                type="text" 
-                [(ngModel)]="patient.lastName"
-                placeholder="Votre nom">
-              </ion-input>
-            </ion-item>
-
-            <ion-item>
-              <ion-label position="floating">Téléphone</ion-label>
-              <ion-input 
-                type="tel" 
-                [(ngModel)]="patient.phone"
-                placeholder="+216 XX XXX XXX">
-              </ion-input>
-            </ion-item>
-
-            <ion-item>
-              <ion-label position="floating">Adresse</ion-label>
-              <ion-input 
-                type="text" 
-                [(ngModel)]="patient.address"
-                placeholder="Votre adresse">
-              </ion-input>
-            </ion-item>
-
-            <ion-item>
-              <ion-label>Date de naissance</ion-label>
-              <ion-input 
-                type="text" 
-                [value]="formatDate(patient.dateOfBirth)"
-                readonly>
-              </ion-input>
-            </ion-item>
-          </ion-card-content>
-        </ion-card>
-
-        <!-- Bouton de mise à jour -->
-        <ion-button 
-          expand="block" 
-          (click)="updateProfile()"
-          class="ion-margin-top">
-          Mettre à jour
-        </ion-button>
+      <div class="loading-container" *ngIf="loading">
+        <ion-spinner></ion-spinner>
+        <p>Chargement du profil...</p>
       </div>
 
-      <div *ngIf="loading" class="ion-text-center ion-padding">
-        <p>Chargement du profil...</p>
+      <div *ngIf="!loading && patient" class="page-container">
+        <ion-card class="form-card">
+          <ion-card-content>
+            <div class="profile-header ion-text-center">
+              <ion-avatar style="width: 120px; height: 120px; margin: 0 auto 20px;">
+                <img [src]="patient.photoURL || 'assets/default-avatar.png'" alt="Photo de profil">
+              </ion-avatar>
+              <h2>{{ patient.firstName }} {{ patient.lastName }}</h2>
+              <p>{{ patient.email }}</p>
+            </div>
+            <h3>Informations personnelles</h3>
+            <ion-item>
+              <ion-label position="floating">Prénom</ion-label>
+              <ion-input type="text" [(ngModel)]="patient.firstName" placeholder="Votre prénom"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Nom</ion-label>
+              <ion-input type="text" [(ngModel)]="patient.lastName" placeholder="Votre nom"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Téléphone</ion-label>
+              <ion-input type="tel" [(ngModel)]="patient.phone" placeholder="+216 XX XXX XXX"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label position="floating">Adresse</ion-label>
+              <ion-input type="text" [(ngModel)]="patient.address" placeholder="Votre adresse"></ion-input>
+            </ion-item>
+            <ion-item>
+              <ion-label>Date de naissance</ion-label>
+              <ion-input type="text" [value]="formatDate(patient.dateOfBirth)" readonly></ion-input>
+            </ion-item>
+            <ion-button expand="block" (click)="updateProfile()" class="ion-margin-top">Mettre à jour</ion-button>
+          </ion-card-content>
+        </ion-card>
       </div>
     </ion-content>
   `,

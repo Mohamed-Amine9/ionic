@@ -1,9 +1,8 @@
-// src/app/features/doctor/doctor-appointments/doctor-appointments.page.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { 
-  IonContent, IonSegment, IonSegmentButton, IonLabel, 
-  IonSpinner, AlertController, IonRefresher, IonRefresherContent
+  IonContent, IonCard, IonCardContent, IonSegment, IonSegmentButton, IonLabel, 
+  IonSpinner, IonIcon, AlertController, IonRefresher, IonRefresherContent
 } from '@ionic/angular/standalone';
 import { HeaderComponent } from 'src/app/shared/components/header/header/header.component';
 import { AppointmentCardComponent } from 'src/app/shared/components/appointment-card/appointment-card/appointment-card.component';
@@ -18,44 +17,56 @@ import { NotificationService } from 'src/app/core/services/notification';
   template: `
     <app-header title="Mes Rendez-vous" [showBackButton]="true"></app-header>
 
-    <ion-content>
+    <ion-content class="ion-padding">
       <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
         <ion-refresher-content></ion-refresher-content>
       </ion-refresher>
 
-      <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
-        <ion-segment-button value="pending">
-          <ion-label>En attente ({{ pendingCount }})</ion-label>
-        </ion-segment-button>
-        <ion-segment-button value="confirmed">
-          <ion-label>Confirmés ({{ confirmedCount }})</ion-label>
-        </ion-segment-button>
-        <ion-segment-button value="past">
-          <ion-label>Historique</ion-label>
-        </ion-segment-button>
-      </ion-segment>
+      <div class="page-container">
+        <ion-card>
+          <ion-card-content>
+            <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
+              <ion-segment-button value="pending">
+                <ion-label>En attente ({{ pendingCount }})</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="confirmed">
+                <ion-label>Confirmés ({{ confirmedCount }})</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="past">
+                <ion-label>Historique</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+          </ion-card-content>
+        </ion-card>
 
-      <div class="loading-container" *ngIf="loading">
-        <ion-spinner></ion-spinner>
-        <p>Chargement...</p>
-      </div>
+        <div class="page-section">
+          <h2>Rendez-vous</h2>
+        </div>
 
-      <div class="appointments-list ion-padding" *ngIf="!loading">
-        <div *ngIf="filteredAppointments.length === 0" class="no-appointments">
+        <div class="loading-container" *ngIf="loading">
+          <ion-spinner></ion-spinner>
+          <p>Chargement...</p>
+        </div>
+
+        <div *ngIf="!loading && filteredAppointments.length === 0" class="empty-state">
+          <ion-icon name="calendar-outline"></ion-icon>
           <p *ngIf="selectedSegment === 'pending'">Aucun rendez-vous en attente</p>
           <p *ngIf="selectedSegment === 'confirmed'">Aucun rendez-vous confirmé</p>
           <p *ngIf="selectedSegment === 'past'">Aucun rendez-vous passé</p>
+          <p class="secondary">Les rendez-vous apparaîtront ici.</p>
         </div>
 
-        <app-appointment-card
-          *ngFor="let appointment of filteredAppointments"
-          [appointment]="appointment"
-          [patientName]="patientNames[appointment.patientId]"
-          [showActions]="selectedSegment !== 'past'"
-          [isDoctor]="true"
-          (cancel)="cancelAppointment(appointment)"
-          (confirm)="confirmAppointment(appointment)">
-        </app-appointment-card>
+        <div class="appointments-list" *ngIf="!loading && filteredAppointments.length > 0">
+          <app-appointment-card
+            *ngFor="let appointment of filteredAppointments"
+            [appointment]="appointment"
+            [patientName]="patientNames[appointment.patientId]"
+            [showActions]="selectedSegment !== 'past'"
+            [isDoctor]="true"
+            (cancel)="cancelAppointment(appointment)"
+            (confirm)="confirmAppointment(appointment)">
+          </app-appointment-card>
+        </div>
       </div>
     </ion-content>
   `,
@@ -68,13 +79,6 @@ import { NotificationService } from 'src/app/core/services/notification';
       min-height: 300px;
       padding: 40px;
     }
-
-    .no-appointments {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--ion-color-medium);
-    }
-
     .appointments-list {
       padding-bottom: 20px;
     }
@@ -84,8 +88,8 @@ import { NotificationService } from 'src/app/core/services/notification';
     CommonModule,
     HeaderComponent,
     AppointmentCardComponent,
-    IonContent, IonSegment, IonSegmentButton, IonLabel, 
-    IonSpinner, IonRefresher, IonRefresherContent
+    IonContent, IonCard, IonCardContent, IonSegment, IonSegmentButton, IonLabel,
+    IonSpinner, IonIcon, IonRefresher, IonRefresherContent
   ]
 })
 export class DoctorAppointmentsPage implements OnInit {

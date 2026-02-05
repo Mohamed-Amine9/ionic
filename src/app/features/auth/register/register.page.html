@@ -5,8 +5,7 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <div class="register-container">
-    
+  <div class="register-container page-container">
     <!-- Titre -->
     <div class="header-section">
       <h1>Créer un compte</h1>
@@ -15,26 +14,22 @@
 
     <!-- Formulaire -->
     <form #registerForm="ngForm" (ngSubmit)="register()">
-      
       <!-- Choix du rôle -->
-      <ion-list>
-        <ion-item>
-          <ion-label>Je suis</ion-label>
-          <ion-select [(ngModel)]="role" name="role" interface="popover">
-            <ion-select-option value="patient">
-              <ion-icon name="person-circle"></ion-icon>
-              Patient
-            </ion-select-option>
-            <ion-select-option value="doctor">
-              <ion-icon name="medkit"></ion-icon>
-              Médecin
-            </ion-select-option>
-          </ion-select>
-        </ion-item>
-      </ion-list>
+      <ion-card class="form-card">
+        <ion-card-content>
+          <h3>Profil</h3>
+          <ion-item>
+            <ion-label>Je suis</ion-label>
+            <ion-select [(ngModel)]="role" name="role" interface="popover">
+              <ion-select-option value="patient">Patient</ion-select-option>
+              <ion-select-option value="doctor">Médecin</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
 
-      <!-- Carte pour les informations personnelles -->
-      <ion-card>
+      <!-- Informations personnelles -->
+      <ion-card class="form-card">
         <ion-card-content>
           <h3>Informations personnelles</h3>
           
@@ -84,8 +79,8 @@
         </ion-card-content>
       </ion-card>
 
-      <!-- Carte pour les informations spécifiques PATIENT -->
-      <ion-card *ngIf="role === 'patient'">
+      <!-- Informations patient -->
+      <ion-card *ngIf="role === 'patient'" class="form-card">
         <ion-card-content>
           <h3>Informations patient</h3>
           
@@ -112,8 +107,8 @@
         </ion-card-content>
       </ion-card>
 
-      <!-- Carte pour les informations spécifiques MÉDECIN -->
-      <ion-card *ngIf="role === 'doctor'">
+      <!-- Informations médecin -->
+      <ion-card *ngIf="role === 'doctor'" class="form-card">
         <ion-card-content>
           <h3>Informations professionnelles</h3>
           
@@ -170,14 +165,14 @@
             </ion-input>
           </ion-item>
 
-          <ion-text color="warning" class="ion-padding">
-            <p><small>⚠️ Votre compte devra être vérifié par un administrateur avant de pouvoir recevoir des patients.</small></p>
-          </ion-text>
+          <div class="highlight-box ion-margin-top">
+            <p><small>Votre compte devra être vérifié par un administrateur avant de pouvoir recevoir des patients.</small></p>
+          </div>
         </ion-card-content>
       </ion-card>
 
-      <!-- Carte pour le mot de passe -->
-      <ion-card>
+      <!-- Mot de passe -->
+      <ion-card class="form-card">
         <ion-card-content>
           <h3>Sécurité</h3>
           
@@ -230,10 +225,9 @@
     </div>
 
     <!-- Message d'erreur -->
-    <ion-card *ngIf="errorMessage" color="danger" class="ion-margin-top">
-      <ion-card-content>
-        {{ errorMessage }}
-      </ion-card-content>
-    </ion-card>
+    <div *ngIf="errorMessage" class="auth-error ion-margin-top">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
   </div>
 </ion-content>

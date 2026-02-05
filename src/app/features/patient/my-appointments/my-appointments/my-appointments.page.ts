@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner, AlertController } from '@ionic/angular/standalone';
+import { IonContent, IonCard, IonCardContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner, IonIcon, AlertController } from '@ionic/angular/standalone';
 import { HeaderComponent } from 'src/app/shared/components/header/header/header.component';
 import { AppointmentCardComponent } from 'src/app/shared/components/appointment-card/appointment-card/appointment-card.component';
 import { AppointmentService } from 'src/app/core/services/appointment-service';
@@ -18,7 +18,7 @@ import { Appointment } from 'src/app/shared/models/appointment.model';
     CommonModule,
     HeaderComponent,
     AppointmentCardComponent,
-    IonContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner
+    IonContent, IonCard, IonCardContent, IonSegment, IonSegmentButton, IonLabel, IonSpinner, IonIcon
   ]
 })
 export class MyAppointmentsPage implements OnInit {

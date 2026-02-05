@@ -1,6 +1,3 @@
-// src/app/core/services/appointment.service.ts
-// VERSION SANS INDEX - Fonctionne immédiatement sans configuration Firebase
-
 import { Injectable, inject } from '@angular/core';
 import { Firestore, collection, addDoc, doc, getDoc, updateDoc, query, where, getDocs, Timestamp } from '@angular/fire/firestore';
 import { Appointment } from '../../shared/models/appointment.model';

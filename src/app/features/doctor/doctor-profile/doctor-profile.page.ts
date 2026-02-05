@@ -1,15 +1,14 @@
-// src/app/features/doctor/doctor-profile/doctor-profile.page.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { 
-  IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
+  IonContent, IonCard, IonCardContent, 
   IonItem, IonLabel, IonInput, IonButton, IonAvatar, IonTextarea,
-  IonSelect, IonSelectOption, LoadingController, ToastController, 
-  IonHeader, IonToolbar, IonTitle, IonButtons, IonBackButton
+  IonSelect, IonSelectOption, IonSpinner, LoadingController, ToastController
 } from '@ionic/angular/standalone';
 
+import { HeaderComponent } from 'src/app/shared/components/header/header/header.component';
 import { AuthService } from 'src/app/core/services/auth-service';
 import { UserService } from 'src/app/core/services/user-service';
 import { DoctorService } from 'src/app/core/services/doctor-service';
@@ -21,39 +20,31 @@ import { Doctor } from 'src/app/shared/models/user.model';
   imports: [
     CommonModule,
     FormsModule,
-    IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
+    HeaderComponent,
+    IonContent, IonCard, IonCardContent,
     IonItem, IonLabel, IonInput, IonButton, IonAvatar, IonTextarea,
-    IonSelect, IonSelectOption, IonHeader, IonToolbar, IonTitle, 
-    IonButtons, IonBackButton
+    IonSelect, IonSelectOption, IonSpinner
   ],
   template: `
-    <ion-header>
-      <ion-toolbar color="primary">
-        <ion-buttons slot="start">
-          <ion-back-button defaultHref="/doctor/home"></ion-back-button>
-        </ion-buttons>
-        <ion-title>Mon Profil Professionnel</ion-title>
-      </ion-toolbar>
-    </ion-header>
+    <app-header title="Mon Profil Professionnel" [showBackButton]="true"></app-header>
 
     <ion-content class="ion-padding">
-      <div *ngIf="!loading && doctor">
-        <!-- Photo de profil -->
-        <div class="profile-header ion-text-center">
-          <ion-avatar style="width: 120px; height: 120px; margin: 0 auto 20px;">
-            <img [src]="doctor.photoURL || 'https://ionicframework.com/docs/img/demos/avatar.svg'" alt="Photo de profil">
-          </ion-avatar>
-          <h2>Dr. {{ doctor.firstName }} {{ doctor.lastName }}</h2>
-          <p>{{ doctor.email }}</p>
-        </div>
+      <div class="loading-container" *ngIf="loading">
+        <ion-spinner></ion-spinner>
+        <p>Chargement du profil...</p>
+      </div>
 
-        <!-- Informations personnelles -->
-        <ion-card>
-          <ion-card-header>
-            <ion-card-title>Informations personnelles</ion-card-title>
-          </ion-card-header>
-
+      <div *ngIf="!loading && doctor" class="page-container">
+        <ion-card class="form-card">
           <ion-card-content>
+            <div class="profile-header ion-text-center">
+              <ion-avatar style="width: 120px; height: 120px; margin: 0 auto 20px;">
+                <img [src]="doctor.photoURL || 'assets/avatar-placeholder.png'" alt="Photo de profil">
+              </ion-avatar>
+              <h2>Dr. {{ doctor.firstName }} {{ doctor.lastName }}</h2>
+              <p>{{ doctor.email }}</p>
+            </div>
+            <h3>Informations personnelles</h3>
             <ion-item>
               <ion-label position="floating">Prénom</ion-label>
               <ion-input 
@@ -92,13 +83,9 @@ import { Doctor } from 'src/app/shared/models/user.model';
           </ion-card-content>
         </ion-card>
 
-        <!-- Informations professionnelles -->
-        <ion-card>
-          <ion-card-header>
-            <ion-card-title>Informations professionnelles</ion-card-title>
-          </ion-card-header>
-
+        <ion-card class="form-card">
           <ion-card-content>
+            <h3>Informations professionnelles</h3>
             <ion-item>
               <ion-label position="floating">Spécialité</ion-label>
               <ion-select 
@@ -156,42 +143,23 @@ import { Doctor } from 'src/app/shared/models/user.model';
           </ion-card-content>
         </ion-card>
 
-        <!-- Statut de vérification -->
-        <ion-card [color]="doctor.verified ? 'success' : 'warning'">
-          <ion-card-content class="ion-text-center">
-            <p *ngIf="doctor.verified">
-              <strong>✓ Compte vérifié</strong><br>
-              Votre compte est validé et vous pouvez recevoir des patients.
-            </p>
-            <p *ngIf="!doctor.verified">
-              <strong>⚠️ Compte en attente de vérification</strong><br>
-              Un administrateur doit valider votre compte.
-            </p>
-          </ion-card-content>
-        </ion-card>
+        <div class="highlight-box" *ngIf="doctor.verified; else notVerified">
+          <p><strong>Compte vérifié</strong></p>
+          <p>Votre compte est validé et vous pouvez recevoir des patients.</p>
+        </div>
+        <ng-template #notVerified>
+          <div class="highlight-box">
+            <p><strong>Compte en attente de vérification</strong></p>
+            <p>Un administrateur doit valider votre compte.</p>
+          </div>
+        </ng-template>
 
-        <!-- Bouton de mise à jour -->
-        <ion-button 
-          expand="block" 
-          size="large"
-          (click)="updateProfile()"
-          class="ion-margin-top">
+        <ion-button expand="block" size="large" (click)="updateProfile()" class="ion-margin-top">
           Mettre à jour le profil
         </ion-button>
-
-        <!-- Bouton de déconnexion -->
-        <ion-button 
-          expand="block" 
-          color="danger"
-          fill="outline"
-          (click)="logout()"
-          class="ion-margin-top">
+        <ion-button expand="block" color="danger" fill="outline" (click)="logout()" class="ion-margin-top">
           Se déconnecter
         </ion-button>
-      </div>
-
-      <div *ngIf="loading" class="ion-text-center ion-padding">
-        <p>Chargement du profil...</p>
       </div>
     </ion-content>
   `,

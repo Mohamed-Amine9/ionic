@@ -1,9 +1,8 @@
-// src/app/features/doctor/patient-detail/patient-detail.page.ts
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { 
-  IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, 
+  IonContent, IonCard, IonCardContent, 
   IonList, IonItem, IonLabel, IonIcon, IonAvatar, IonChip,
   IonButton, IonTextarea, IonSpinner, LoadingController, ToastController
 } from '@ionic/angular/standalone';
@@ -28,7 +27,7 @@ import { Appointment } from 'src/app/shared/models/appointment.model';
     CommonModule,
     FormsModule,
     HeaderComponent,
-    IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent,
+    IonContent, IonCard, IonCardContent,
     IonList, IonItem, IonLabel, IonIcon, IonAvatar, IonChip,
     IonButton, IonTextarea, IonSpinner
   ],
@@ -41,8 +40,7 @@ import { Appointment } from 'src/app/shared/models/appointment.model';
         <p>Chargement...</p>
       </div>
 
-      <div *ngIf="!loading && patient" class="ion-padding">
-        <!-- Informations personnelles -->
+      <div *ngIf="!loading && patient" class="ion-padding page-container">
         <ion-card>
           <ion-card-content>
             <div class="profile-header">
@@ -57,14 +55,8 @@ import { Appointment } from 'src/app/shared/models/appointment.model';
           </ion-card-content>
         </ion-card>
 
-        <!-- Coordonnées -->
+        <div class="page-section"><h2>Coordonnées</h2></div>
         <ion-card>
-          <ion-card-header>
-            <ion-card-title>
-              <ion-icon name="person-outline"></ion-icon>
-              Coordonnées
-            </ion-card-title>
-          </ion-card-header>
           <ion-card-content>
             <ion-list lines="none">
               <ion-item>
@@ -102,19 +94,13 @@ import { Appointment } from 'src/app/shared/models/appointment.model';
           </ion-card-content>
         </ion-card>
 
-        <!-- Historique médical -->
+        <div class="page-section"><h2>Historique médical</h2></div>
         <ion-card>
-          <ion-card-header>
-            <ion-card-title>
-              <ion-icon name="medkit-outline"></ion-icon>
-              Historique médical
-            </ion-card-title>
-          </ion-card-header>
           <ion-card-content>
-            <div *ngIf="!patient.medicalHistory || patient.medicalHistory.length === 0">
-              <p class="ion-text-center" style="color: var(--ion-color-medium);">
-                Aucun antécédent médical enregistré
-              </p>
+            <div *ngIf="!patient.medicalHistory || patient.medicalHistory.length === 0" class="empty-state">
+              <ion-icon name="medkit-outline"></ion-icon>
+              <p>Aucun antécédent médical enregistré</p>
+              <p class="secondary">Vous pouvez en ajouter ci-dessous.</p>
             </div>
 
             <ion-list *ngIf="patient.medicalHistory && patient.medicalHistory.length > 0">
@@ -146,19 +132,13 @@ import { Appointment } from 'src/app/shared/models/appointment.model';
           </ion-card-content>
         </ion-card>
 
-        <!-- Rendez-vous récents -->
+        <div class="page-section"><h2>Rendez-vous récents</h2></div>
         <ion-card>
-          <ion-card-header>
-            <ion-card-title>
-              <ion-icon name="calendar-outline"></ion-icon>
-              Rendez-vous récents
-            </ion-card-title>
-          </ion-card-header>
           <ion-card-content>
-            <div *ngIf="appointments.length === 0">
-              <p class="ion-text-center" style="color: var(--ion-color-medium);">
-                Aucun rendez-vous
-              </p>
+            <div *ngIf="appointments.length === 0" class="empty-state">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <p>Aucun rendez-vous</p>
+              <p class="secondary">L'historique des rendez-vous avec ce patient apparaîtra ici.</p>
             </div>
 
             <ion-list *ngIf="appointments.length > 0">

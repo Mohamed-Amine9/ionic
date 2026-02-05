@@ -9,7 +9,7 @@ import {
   IonCardContent, IonIcon, LoadingController, ToastController 
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { medical } from 'ionicons/icons';
+import { medical, alertCircleOutline } from 'ionicons/icons';
 import { AuthService } from 'src/app/core/services/auth-service';
 
 @Component({
@@ -22,8 +22,7 @@ import { AuthService } from 'src/app/core/services/auth-service';
     FormsModule,
     RouterModule,
     IonContent, IonHeader, IonTitle, IonToolbar,
-    IonButton, IonInput, IonItem, IonLabel,
-    IonCard, IonCardContent, IonIcon
+    IonButton, IonInput, IonItem, IonLabel, IonIcon
   ]
 })
 export class LoginPage {
@@ -37,7 +36,7 @@ export class LoginPage {
   errorMessage: string = '';
 
   constructor() {
-    addIcons({ medical });
+    addIcons({ medical, alertCircleOutline });
   }
 
   async login() {

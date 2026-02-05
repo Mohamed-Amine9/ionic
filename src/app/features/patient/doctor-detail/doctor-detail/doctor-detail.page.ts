@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IonContent, IonCard ,IonList, IonCardHeader, IonCardTitle, IonCardContent, IonButton, IonIcon, IonChip, IonLabel, IonAvatar, IonItem, IonSpinner } from '@ionic/angular/standalone';
+import { IonContent, IonCard, IonList, IonCardContent, IonButton, IonIcon, IonChip, IonLabel, IonAvatar, IonItem, IonSpinner } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { locationOutline, cashOutline, timeOutline, starOutline, callOutline, mailOutline } from 'ionicons/icons';
 import { HeaderComponent } from 'src/app/shared/components/header/header/header.component';
@@ -17,7 +17,7 @@ import { Doctor } from 'src/app/shared/models/user.model';
   imports: [
     CommonModule,
     HeaderComponent,
-    IonContent, IonCard, IonCardHeader, IonCardTitle,
+    IonContent, IonCard,
     IonCardContent, IonButton, IonIcon, IonChip, IonLabel,
     IonAvatar, IonItem, IonSpinner ,  IonList,
     

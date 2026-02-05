@@ -9,7 +9,7 @@ import {
   IonText, LoadingController, ToastController, IonList 
 } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { personCircle, medkit } from 'ionicons/icons';
+import { personCircle, medkit, alertCircleOutline } from 'ionicons/icons';
 import { AuthService } from 'src/app/core/services/auth-service';
 
 @Component({
@@ -24,7 +24,7 @@ import { AuthService } from 'src/app/core/services/auth-service';
     IonContent, IonHeader, IonTitle, IonToolbar,
     IonButton, IonInput, IonItem, IonLabel,
     IonCard, IonCardContent, IonIcon, IonSelect,
-    IonSelectOption, IonText, IonList
+    IonSelectOption, IonText
   ]
 })
 export class RegisterPage {
@@ -54,7 +54,7 @@ export class RegisterPage {
   errorMessage: string = '';
 
   constructor() {
-    addIcons({ personCircle, medkit });
+    addIcons({ personCircle, medkit, alertCircleOutline });
   }
 
   // Validation du formulaire

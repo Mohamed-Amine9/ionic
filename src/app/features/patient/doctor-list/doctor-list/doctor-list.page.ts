@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonSearchbar, IonItem, IonLabel, IonSelect, IonSelectOption, IonSpinner } from '@ionic/angular/standalone';
+import { IonContent, IonCard, IonCardContent, IonSearchbar, IonItem, IonLabel, IonSelect, IonSelectOption, IonSpinner, IonIcon } from '@ionic/angular/standalone';
 import { HeaderComponent } from 'src/app/shared/components/header/header/header.component';
 import { DoctorCardComponent } from 'src/app/shared/components/doctor-card/doctor-card/doctor-card.component';
 import { UserService } from 'src/app/core/services/user-service';
@@ -17,8 +17,8 @@ import { Doctor } from 'src/app/shared/models/user.model';
     FormsModule,
     HeaderComponent,
     DoctorCardComponent,
-    IonContent, IonSearchbar, IonItem, IonLabel,
-    IonSelect, IonSelectOption, IonSpinner
+    IonContent, IonCard, IonCardContent, IonSearchbar, IonItem, IonLabel,
+    IonSelect, IonSelectOption, IonSpinner, IonIcon
   ]
 })
 export class DoctorListPage implements OnInit {

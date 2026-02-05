@@ -1,32 +1,44 @@
 <app-header title="Mes rendez-vous" [showBackButton]="true"></app-header>
 
-<ion-content>
-  <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
-    <ion-segment-button value="upcoming">
-      <ion-label>À venir</ion-label>
-    </ion-segment-button>
-    <ion-segment-button value="past">
-      <ion-label>Historique</ion-label>
-    </ion-segment-button>
-  </ion-segment>
+<ion-content class="ion-padding">
+  <div class="page-container">
+    <ion-card>
+      <ion-card-content>
+        <ion-segment [value]="selectedSegment" (ionChange)="onSegmentChange($event)">
+          <ion-segment-button value="upcoming">
+            <ion-label>À venir</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="past">
+            <ion-label>Historique</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </ion-card-content>
+    </ion-card>
 
-  <div class="loading-container" *ngIf="loading">
-    <ion-spinner></ion-spinner>
-    <p>Chargement...</p>
-  </div>
-
-  <div class="appointments-list ion-padding" *ngIf="!loading">
-    <div *ngIf="filteredAppointments.length === 0" class="no-appointments">
-      <p *ngIf="selectedSegment === 'upcoming'">Aucun rendez-vous à venir</p>
-      <p *ngIf="selectedSegment === 'past'">Aucun rendez-vous passé</p>
+    <div class="page-section">
+      <h2>Vos rendez-vous</h2>
     </div>
 
-    <app-appointment-card
-      *ngFor="let appointment of filteredAppointments"
-      [appointment]="appointment"
-      [doctorName]="doctorNames[appointment.doctorId]"
-      [showActions]="selectedSegment === 'upcoming'"
-      (cancel)="cancelAppointment(appointment)">
-    </app-appointment-card>
+    <div class="loading-container" *ngIf="loading">
+      <ion-spinner></ion-spinner>
+      <p>Chargement...</p>
+    </div>
+
+    <div *ngIf="!loading && filteredAppointments.length === 0" class="empty-state">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <p *ngIf="selectedSegment === 'upcoming'">Aucun rendez-vous à venir</p>
+      <p *ngIf="selectedSegment === 'past'">Aucun rendez-vous dans l'historique</p>
+      <p class="secondary">Vos prochains rendez-vous apparaîtront ici.</p>
+    </div>
+
+    <div class="appointments-list" *ngIf="!loading && filteredAppointments.length > 0">
+      <app-appointment-card
+        *ngFor="let appointment of filteredAppointments"
+        [appointment]="appointment"
+        [doctorName]="doctorNames[appointment.doctorId]"
+        [showActions]="selectedSegment === 'upcoming'"
+        (cancel)="cancelAppointment(appointment)">
+      </app-appointment-card>
+    </div>
   </div>
 </ion-content>

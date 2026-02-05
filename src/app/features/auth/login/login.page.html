@@ -5,7 +5,7 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  <div class="login-container">
+  <div class="login-container page-container">
     <!-- Logo et titre -->
     <div class="logo-section">
       <ion-icon name="medical" size="large" color="primary"></ion-icon>
@@ -55,10 +55,9 @@
     </div>
 
     <!-- Message d'erreur -->
-    <ion-card *ngIf="errorMessage" color="danger" class="ion-margin-top">
-      <ion-card-content>
-        {{ errorMessage }}
-      </ion-card-content>
-    </ion-card>
+    <div *ngIf="errorMessage" class="auth-error ion-margin-top">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
   </div>
 </ion-content>

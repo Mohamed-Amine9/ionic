@@ -1,11 +1,12 @@
 <app-header [title]="'Dr. ' + (doctor?.firstName || '')" [showBackButton]="true"></app-header>
 
-<ion-content>
+<ion-content class="ion-padding">
   <div class="loading-container" *ngIf="loading">
     <ion-spinner></ion-spinner>
+    <p>Chargement...</p>
   </div>
 
-  <div *ngIf="!loading && doctor" class="ion-padding">
+  <div *ngIf="!loading && doctor" class="page-container">
     <!-- En-tête du profil -->
     <ion-card class="doctor-profile-card">
       <ion-card-content>
@@ -25,11 +26,10 @@
       </ion-card-content>
     </ion-card>
 
-    <!-- Informations -->
+    <div class="page-section">
+      <h2>Informations</h2>
+    </div>
     <ion-card>
-      <ion-card-header>
-        <ion-card-title>Informations</ion-card-title>
-      </ion-card-header>
       <ion-card-content>
         <ion-list lines="none">
           <ion-item>
@@ -67,21 +67,19 @@
       </ion-card-content>
     </ion-card>
 
-    <!-- Biographie -->
+    <div class="page-section" *ngIf="doctor.bio">
+      <h2>À propos</h2>
+    </div>
     <ion-card *ngIf="doctor.bio">
-      <ion-card-header>
-        <ion-card-title>À propos</ion-card-title>
-      </ion-card-header>
       <ion-card-content>
         <p>{{ doctor.bio }}</p>
       </ion-card-content>
     </ion-card>
 
-    <!-- Horaires -->
+    <div class="page-section" *ngIf="doctor.availableHours && doctor.availableHours.length > 0">
+      <h2>Horaires disponibles</h2>
+    </div>
     <ion-card *ngIf="doctor.availableHours && doctor.availableHours.length > 0">
-      <ion-card-header>
-        <ion-card-title>Horaires disponibles</ion-card-title>
-      </ion-card-header>
       <ion-card-content>
         <ion-chip *ngFor="let hour of doctor.availableHours" color="primary">
           <ion-icon name="time-outline"></ion-icon>
